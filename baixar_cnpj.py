@@ -18,7 +18,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # --- CONFIGURAÇÃO DE PARALELISMO ---
 MAX_WORKERS = 4
 
-# --- TRUQUE DO IP ---
+
 _orig_create_connection = connection.create_connection
 def patched_create_connection(address, *args, **kwargs):
     host, port = address
@@ -27,7 +27,7 @@ def patched_create_connection(address, *args, **kwargs):
     return _orig_create_connection(address, *args, **kwargs)
 connection.create_connection = patched_create_connection
 
-# --- CORREÇÃO AMBIENTE ORACLE ---
+
 os.environ["ORACLE_HOME"] = "/opt/oracle/product/19c/dbhome_1"
 os.environ["LD_LIBRARY_PATH"] = "/opt/oracle/product/19c/dbhome_1/lib"
 
@@ -157,7 +157,7 @@ def processar_arquivo(item):
             with engine.connect() as conn:
                 for chunk in pd.read_csv(caminho_txt, sep=';', encoding='latin1', header=None, names=colunas_mapeadas, dtype=str, chunksize=50000):
                     
-                    # OTIMIZAÇÃO: Cria o CNPJ completo em memória eliminando a necessidade de UPDATE posterior
+
                     if nome_tabela == "CNPJ_ESTABELECIMENTOS" and "CNPJ_BASICO" in chunk.columns:
                         chunk['CNPJ'] = chunk['CNPJ_BASICO'].str.zfill(8) + chunk['CNPJ_ORDEM'].str.zfill(4) + chunk['CNPJ_DV'].str.zfill(2)
                     
